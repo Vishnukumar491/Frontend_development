@@ -1,0 +1,301 @@
+
+/* Announcement Bar */
+
+.announcement {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4%;
+    background: linear-gradient(90deg, #713de0, #914de8);
+    color: white;
+    font-size: 14px;
+}
+
+.announcement p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.announcement strong {
+    color: #ffdf65;
+}
+
+.announcement a {
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* Main Navbar */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 20px 4%;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    position: relative;
+    z-index: 10;
+}
+
+
+/* Logo */
+
+.Nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #713de0;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.Nav-logo h2 {
+    color: #172033;
+    font-size: 24px;
+    margin: 0;
+    font-weight: 750;
+}
+
+.Nav-logo span {
+    color: #713de0;
+}
+
+
+/* Navigation Links */
+
+.Nav-link {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.Nav-link a {
+    text-decoration: none;
+    color: #303447;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.Nav-link a:hover,
+.Nav-link a.active {
+    color: #713de0;
+    background: #f1eaff;
+}
+
+.Nav-link select {
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    color: #303447;
+    cursor: pointer;
+    outline: none;
+}
+
+
+/* Search Box */
+
+.Nav-utilities {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+    border: 1px solid #dedee8;
+    border-radius: 30px;
+    background: #fafaff;
+    width: 230px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.search-box:focus-within {
+    border-color: #713de0;
+    box-shadow: 0 0 0 3px #713de01a;
+}
+
+
+/* Wishlist and Cart */
+
+.utility-icon {
+    position: relative;
+    display: flex;
+    color: #20263a;
+    transition: 0.3s;
+}
+
+.utility-icon:hover {
+    color: #713de0;
+    transform: translateY(-2px);
+}
+
+.cart-count {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    background: #ff604b;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    width: 19px;
+    height: 19px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+
+/* Login and Signup */
+
+.login-btn,
+.signup-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.login-btn {
+    color: #20263a;
+    border: 1px solid #dedee8;
+}
+
+.login-btn:hover {
+    border-color: #713de0;
+    color: #713de0;
+}
+
+.signup-btn {
+    background: #713de0;
+    color: white;
+}
+
+.signup-btn:hover {
+    background: #572bbd;
+    transform: translateY(-2px);
+}
+
+
+/* Mobile Menu */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #713de0;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 1100px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .Nav-link {
+        gap: 10px;
+    }
+
+    .Nav-utilities {
+        gap: 12px;
+    }
+
+    .search-box {
+        width: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .Nav-link {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .Nav-link.show-menu {
+        display: flex;
+    }
+
+    .Nav-link a {
+        text-align: center;
+    }
+
+    .Nav-link select {
+        padding: 12px;
+        text-align: center;
+    }
+
+    .Nav-utilities {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        width: 100%;
+        order: -1;
+    }
+
+    .announcement {
+        font-size: 11px;
+        padding: 10px 3%;
+    }
+}
+
+@media (max-width: 400px) {
+    .Nav-logo h2 {
+        font-size: 20px;
+    }
+
+    .Nav-utilities {
+        gap: 12px;
+    }
+
+    .login-btn,
+    .signup-btn {
+        padding: 9px 12px;
+    }
+}
