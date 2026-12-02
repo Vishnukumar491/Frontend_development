@@ -1,12 +1,17 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-function Home()
-{
+import CategorySection from "../components/CategorySection";
+import FeaturedProducts from "../components/FeaturedProducts";
+
+function Home() {
     return (
-        <div>
-            <Navbar/>
-            <Hero/>
-        </div>
+        <>
+            <Navbar />
+            <Hero />
+            <CategorySection />
+            <FeaturedProducts />
+        </>
     );
 }
+
 export default Home;

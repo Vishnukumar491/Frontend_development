@@ -1,0 +1,127 @@
+.category-section{
+    margin: 65px 4%;
+}
+.category-heading{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.category-subtitle{
+    color: #713de0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing:2px ;
+}
+.category-heading h2
+{
+    font-size: 32px;
+    color:#202039;
+    margin: 10px 0;
+}
+.category-heading h2 span
+{
+    color: #713de0;
+}
+.category-heading p
+{
+    color: #777;
+    font-size: 14px;
+    margin:0;
+}
+.category-view-all{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #713de0;
+    text-decoration: none;
+    font-weight: 600;
+
+
+}
+.category-grid{
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap:20px;
+}
+.category-card{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 200px;
+    padding: 20px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: #202039;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+.categrory-card:hover{
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+.category-info{
+    position: relative;
+    z-index: 2;
+    width: 60%;
+}
+.category-info h3 {
+    font-size: 20px;
+    margin:0 0 8px;
+}
+.category-info p {
+    color: #666;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.category-explore{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 0px;
+    color: #713de0;
+    font-size: 13px;
+    font-weight: 700;
+}
+.category-image {
+    position: absolute;
+    right: 8px;
+    width: 48%;
+    height: 85%;
+    /* right: 8px;
+    bottom: 0;
+    width: 48%;
+    height: 85%; */
+    object-fit: cover;
+    border-radius: 14px;
+    transition: 0.4s ease;
+}
+.category-card:hover .category-image {
+    transform: scale(1.08);
+}
+@media (max-width: 1000px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .category-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .category-heading h2 {
+        font-size: 27px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        min-height: 190px;
+    }
+}
