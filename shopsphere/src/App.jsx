@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Products from "./pages/Products";
 import { CartProvider } from "./context/CartContext";
 import Navbar from "./components/Navbar";
+import Cart from "../src/pages/Cart"
 function App() {
     return (
             <CartProvider>
@@ -14,6 +15,7 @@ function App() {
                     <Route
                         path="/products/:id"
                         element={<ProductDetails />}/>
+                    <Route path="/cart" element={<Cart/>}/>
                 </Routes>
             </CartProvider>
     );

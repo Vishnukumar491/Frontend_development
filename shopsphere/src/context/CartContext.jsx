@@ -12,7 +12,7 @@ function cartReducer(state,action)
             const existingItem=state.find(
                 (i)=>i.id===action.payload.id
             );
-            if(exisitingItem){
+            if(existingItem){
                 return state.map((i)=>
                     i.id===action.payload.id?{
                         ...i,
@@ -27,22 +27,22 @@ function cartReducer(state,action)
         }
         case "INCREASE_QUANTITY":{
             return state.map((i)=>
-                i.id===action.payload.id?{
+                i.id===action.payload?{
                     ...i,
-                    quantity:Math.min(i.quantity+1,item.stock)
+                    quantity:Math.min(i.quantity+1,i.stock)
                 }:i
             )
         }
         case "DECREASE_QUANTITY":{
             return state.map((i)=>
                 i.id===action.payload?{
-                    ...item,
+                    ...i,
                     quantity:Math.max(1,i.quantity-1)
                 }:i
             )
         }
         case "REMOVE_FROM_CART":{
-            return state.filter((i)=>i.id!==action.payload.id)
+            return state.filter((i)=>i.id!==action.payload)
         }
 
         case "CLEAR_CART":{
@@ -74,7 +74,7 @@ export function CartProvider({children})
         dispatch({
             type:"INCREASE_QUANTITY",
             payload:id
-        })
+        });
     }
         const decreaseQuantity = (id) => {
 
@@ -93,7 +93,11 @@ export function CartProvider({children})
         });
 
     };
-
+    const clearCart=()=>{
+        dispatch({
+            type:"CLEAR_CART"
+        })
+    }
     const cartCount=cart.reduce((sum,i)=>sum+i.quantity,0);
     const cartTotal = cart.reduce(
         (total, item) => total + item.price * item.quantity,
