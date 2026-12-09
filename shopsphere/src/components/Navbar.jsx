@@ -2,7 +2,7 @@
 import "../styles/Navbar.css";
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-
+import { useCart } from "../context/CartContext";
 import {
     ShoppingBag,
     Search,
@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 function Navbar() {
-
+    const {cartCount}=useCart();
     const [search, setSearch] = useState("");
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -124,9 +124,9 @@ function Navbar() {
                         <Heart size={23} />
                     </NavLink>
 
-                    <NavLink to="/cart" className="utility-icon cart-icon" aria-label="Cart">
+                    <NavLink to="/cart" className="utility-icon cart-icon" aria-label={`cart with ${cartCount} items`}>
                         <ShoppingCart size={24} />
-                        <span className="cart-count">0</span>
+                        <span className="cart-count">{cartCount}</span>
                     </NavLink>
 
                     <NavLink to="/login" className="login-btn">

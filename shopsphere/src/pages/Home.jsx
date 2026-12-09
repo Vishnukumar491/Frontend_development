@@ -6,7 +6,6 @@ import FeaturedProducts from "../components/FeaturedProducts";
 function Home() {
     return (
         <>
-            <Navbar />
             <Hero />
             <CategorySection />
             <FeaturedProducts />
